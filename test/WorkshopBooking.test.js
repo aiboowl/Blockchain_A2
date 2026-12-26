@@ -255,3 +255,4 @@ function runWorkshopBookingSuite(contractName) {
 }
 
 runWorkshopBookingSuite("WorkshopBooking");
+runWorkshopBookingSuite("WorkshopBookingImmutable");

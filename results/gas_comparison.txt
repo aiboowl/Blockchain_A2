@@ -1,0 +1,17 @@
+Part D2 - Controlled gas comparison (storage vs immutable unitPrice)
+Conditions: solc 0.8.26, optimizer enabled (200 runs), evmVersion cancun, C = 11, P = 4
+Setup per version: fresh deploy, grantCredits(A, 12), then first book(1) by A
+
+Baseline (WorkshopBooking, unitPrice in storage):
+  Address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  Deployment gasUsed: 547516 (tx: 0xd2db7ba50548085b25a19e4807dd6f989af12c1971b13e4b026559186460955f)
+  book(1) gasUsed: 77560 (tx: 0x88c53c7f5059b3a37fb382fa3b06b0fae0a24b57dbe03cd6ef9021e98c2dc210)
+
+Immutable (WorkshopBookingImmutable, unitPrice immutable):
+  Address: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+  Deployment gasUsed: 544167 (tx: 0x555177c343f33c0460c7f5b27a4d0db15e9cf79234dc244ad43d9ce6cd63b100)
+  book(1) gasUsed: 75460 (tx: 0x79e039f71cc249ddc664dd9786b438164e84425d98e782378afac3c982ab74e2)
+
+Difference (immutable - baseline):
+  Deployment gas change: -3349 gas (-0.61%)
+  book(1) gas change: -2100 gas (-2.71%)

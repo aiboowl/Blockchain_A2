@@ -1,0 +1,48 @@
+Part D1 - Local deployment and interaction trace
+Student ID: 241967 (n = 67, C = 11, P = 4)
+Chain ID: 31337
+Owner address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Student A address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+
+Deployment:
+  Contract: WorkshopBooking
+  Address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  Owner: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  Constructor args: C = 11, P = 4
+  Tx hash: 0xd2db7ba50548085b25a19e4807dd6f989af12c1971b13e4b026559186460955f
+  Gas used: 547516
+  State after deploy:
+    credits[A]: 0
+    seats[A]: 0
+    totalBooked: 0
+    availableSeats: 11
+
+Step 1: grantCredits(studentA, 12)
+  Tx hash: 0x0cf085335f27123dcc4e08ef10edc7a22b3664366c0704ccc3697f569f1cab37
+  Gas used: 47972
+  Event: CreditsGranted(student=0x70997970C51812dc3A010C7d01b50e0d17dc79C8, amount=12)
+  State after grantCredits:
+    credits[A]: 12
+    seats[A]: 0
+    totalBooked: 0
+    availableSeats: 11
+
+Step 2: book(2) by studentA
+  Tx hash: 0x375429e6b8120ff3d66d5720a0f83cb45a4fa0005c8eca3b0d16e3fd9513e911
+  Gas used: 77560
+  Event: SeatsBooked(student=0x70997970C51812dc3A010C7d01b50e0d17dc79C8, quantity=2, totalCost=8)
+  State after book(2):
+    credits[A]: 4
+    seats[A]: 2
+    totalBooked: 2
+    availableSeats: 9
+
+Step 3: cancel(1) by studentA
+  Tx hash: 0x4fed5562cd94a744c3d62127b2334d7c4bd6198099f507f908361bd47e735781
+  Gas used: 41095
+  Event: SeatsCancelled(student=0x70997970C51812dc3A010C7d01b50e0d17dc79C8, quantity=1, refund=4)
+  State after cancel(1):
+    credits[A]: 8
+    seats[A]: 1
+    totalBooked: 1
+    availableSeats: 10

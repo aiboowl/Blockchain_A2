@@ -8,11 +8,12 @@ Instrumenting for coverage...
 
 > BookingMath.sol
 > WorkshopBooking.sol
+> WorkshopBookingImmutable.sol
 
 Compilation:
 ============
 
-Compiled 4 Solidity files successfully (evm target: cancun).
+Compiled 5 Solidity files successfully (evm target: cancun).
 
 Network Info
 ============
@@ -49,17 +50,46 @@ Network Info
       ✔ rejects cancelling more seats than booked
       ✔ rejects cancellation by an account with no booking
 
+  WorkshopBookingImmutable
+    T1: Constructor
+      ✔ initializes owner, capacity, unitPrice, totalBooked, and availableSeats
+      ✔ rejects zero capacity
+      ✔ rejects zero price
+    T2: Grant succeeds
+      ✔ owner grants credits to student A and emits CreditsGranted
+    T3: Grant rejects
+      ✔ rejects grant from a non-owner and keeps state unchanged
+      ✔ rejects grant to the zero address
+      ✔ rejects grant of zero credits
+    T4: First booking
+      ✔ student A books seats, updates balances, and emits SeatsBooked
+    T5: Repeat booking
+      ✔ accumulates student A bookings without affecting student B
+    T6: Zero booking
+      ✔ rejects book(0) and keeps state unchanged
+    T7: Credit limit
+      ✔ rejects booking when credits are insufficient despite enough capacity
+    T8: Capacity limit
+      ✔ rejects booking above remaining capacity even with plenty of credits
+    T9: Partial cancellation
+      ✔ cancels part of student A booking, refunds credits, and emits SeatsCancelled
+    T10: Cancel rejects
+      ✔ rejects cancel(0) and keeps state unchanged
+      ✔ rejects cancelling more seats than booked
+      ✔ rejects cancellation by an account with no booking
 
-  16 passing (100ms)
 
-----------------------|----------|----------|----------|----------|----------------|
-File                  |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
-----------------------|----------|----------|----------|----------|----------------|
- contracts/           |      100 |      100 |      100 |      100 |                |
-  BookingMath.sol     |      100 |      100 |      100 |      100 |                |
-  WorkshopBooking.sol |      100 |      100 |      100 |      100 |                |
-----------------------|----------|----------|----------|----------|----------------|
-All files             |      100 |      100 |      100 |      100 |                |
-----------------------|----------|----------|----------|----------|----------------|
+  32 passing (163ms)
+
+-------------------------------|----------|----------|----------|----------|----------------|
+File                           |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+-------------------------------|----------|----------|----------|----------|----------------|
+ contracts/                    |      100 |      100 |      100 |      100 |                |
+  BookingMath.sol              |      100 |      100 |      100 |      100 |                |
+  WorkshopBooking.sol          |      100 |      100 |      100 |      100 |                |
+  WorkshopBookingImmutable.sol |      100 |      100 |      100 |      100 |                |
+-------------------------------|----------|----------|----------|----------|----------------|
+All files                      |      100 |      100 |      100 |      100 |                |
+-------------------------------|----------|----------|----------|----------|----------------|
 
 > Istanbul reports written to ./coverage/ and ./coverage.json
