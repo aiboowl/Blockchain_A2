@@ -1,0 +1,11 @@
+node_modules/
+cache/
+artifacts/
+coverage/
+coverage.json
+typechain-types/
+.env
+.env.*
+.DS_Store
+*.zip
+history.bundle
